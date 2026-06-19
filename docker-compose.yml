@@ -1,0 +1,35 @@
+services:
+  papra:
+    container_name: papra-rus-best
+    # Build the custom image from the local Dockerfile.
+    # If you prefer to build once and reuse the image (recommended for TrueNAS Scale UI),
+    # comment out the 'build' block and uncomment the 'image' line below.
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Pin to a specific Papra release if desired, e.g. PAPRA_VERSION=v0.5.0
+        PAPRA_VERSION: main
+    # For a prebuilt image from GitHub Container Registry, use:
+    # image: ghcr.io/<your-github-username>/papra-rus-best:latest
+    restart: unless-stopped
+    ports:
+      - "1221:1221"
+    environment:
+      # Required: generate with openssl rand -hex 48
+      - AUTH_SECRET=${AUTH_SECRET:?AUTH_SECRET is required}
+
+      # Optional but recommended for Russian document OCR
+      - DOCUMENTS_OCR_LANGUAGES=rus
+      - DOCUMENTS_CONTENT_EXTRACTION_ENABLED=true
+
+      # Optional: set your Papra base URL (needed for some auth flows)
+      # - APP_BASE_URL=http://localhost:1221
+    volumes:
+      # Persistent data: database and uploaded documents.
+      # On TrueNAS Scale, change this to a path on your pool, e.g.:
+      # - /mnt/tank/apps/papra/app-data:/app/app-data
+      - ./app-data:/app/app-data
+    # Run as non-root (rootless image). On TrueNAS Scale you may need to ensure
+    # the host directory ownership matches this user, or remove the line.
+    user: "${UID:-1000}:${GID:-1000}"

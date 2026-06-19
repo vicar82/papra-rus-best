@@ -1,0 +1,24 @@
+diff --git a/packages/lecture/src/extractors/pdf.extractor.ts b/packages/lecture/src/extractors/pdf.extractor.ts
+index 7b45c9c..360f573 100644
+--- a/packages/lecture/src/extractors/pdf.extractor.ts
++++ b/packages/lecture/src/extractors/pdf.extractor.ts
+@@ -127,7 +127,7 @@ async function ocrPdfRenderedPages({
+     const startTime = Date.now();
+     const pageImage = await renderPageAsImage(pdf, pageIndex, {
+       canvasImport: async () => canvas,
+-      scale: 2,
++      scale: 4,
+     });
+ 
+     const renderDelay = Date.now() - startTime;
+diff --git a/packages/lecture/src/pdf/pdf.usecases.ts b/packages/lecture/src/pdf/pdf.usecases.ts
+index d652011..e7a0320 100644
+--- a/packages/lecture/src/pdf/pdf.usecases.ts
++++ b/packages/lecture/src/pdf/pdf.usecases.ts
+@@ -35,5 +35,6 @@ export async function pdfImageToBuffer(image: PdfRawImage): Promise<Buffer> {
+     },
+   })
+     .png()
++    .withMetadata({ density: 300 })
+     .toBuffer();
+ }

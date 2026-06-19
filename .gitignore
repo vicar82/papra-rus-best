@@ -1,0 +1,11 @@
+# Environment secrets
+.env
+
+# Papra data directory
+app-data/
+
+# Docker image exports
+*.tar.gz
+
+# macOS
+.DS_Store
